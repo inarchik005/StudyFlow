@@ -1,5 +1,6 @@
 package com.example.studyflow.notification
 
+import com.example.studyflow.R
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -36,8 +37,8 @@ class TimerNotifier(private val context: Context) {
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-            .setContentTitle("Time's up!")
-            .setContentText("Your study session is finished. Take a short break.")
+            .setContentTitle(context.getString(R.string.notification_title))
+            .setContentText(context.getString(R.string.notification_text))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setContentIntent(openAppIntent)
             .setAutoCancel(true)
@@ -55,7 +56,7 @@ class TimerNotifier(private val context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Study timer",
+            context.getString(R.string.notification_channel_name),
             NotificationManager.IMPORTANCE_HIGH
         )
         val manager = context.getSystemService(NotificationManager::class.java)

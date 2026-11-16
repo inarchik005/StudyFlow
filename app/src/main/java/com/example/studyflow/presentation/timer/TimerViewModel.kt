@@ -1,5 +1,6 @@
 package com.example.studyflow.presentation.timer
 
+import com.example.studyflow.R
 import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
@@ -63,13 +64,13 @@ class TimerViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update {
             it.copy(
                 notificationsAllowed = granted,
-                errorMessage = if (granted) null else PERMISSION_DENIED_MESSAGE
+                errorMessageRes = if (granted) null else R.string.timer_permission_denied
             )
         }
     }
 
     fun onErrorShown() {
-        _uiState.update { it.copy(errorMessage = null) }
+        _uiState.update { it.copy(errorMessageRes = null) }
     }
 
     private fun onTimeUp() {
@@ -77,13 +78,8 @@ class TimerViewModel(application: Application) : AndroidViewModel(application) {
         if (!sent) {
             Log.w("TimerViewModel", "Notification was not shown: permission missing")
             _uiState.update {
-                it.copy(notificationsAllowed = false, errorMessage = PERMISSION_DENIED_MESSAGE)
+                it.copy(notificationsAllowed = false, errorMessageRes = R.string.timer_permission_denied)
             }
         }
-    }
-
-    companion object {
-        const val PERMISSION_DENIED_MESSAGE =
-            "Notifications are off, so you won't get an alert when time is up. You can turn them on in Settings."
     }
 }
