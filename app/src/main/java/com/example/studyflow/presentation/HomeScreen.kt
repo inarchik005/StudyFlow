@@ -1,5 +1,8 @@
 package com.example.studyflow.presentation
 
+import com.example.studyflow.R
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -69,14 +72,14 @@ fun HomeScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(text = "StudyFlow", style = MaterialTheme.typography.headlineSmall)
+                    Text(text = stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
                 },
                 actions = {
                     IconButton(onClick = onTimerClick) {
-                        Text(text = "⏱", style = MaterialTheme.typography.titleLarge)
+                        Text(text = stringResource(R.string.icon_timer), style = MaterialTheme.typography.titleLarge)
                     }
                     IconButton(onClick = onProfileClick) {
-                        Text(text = "👤", style = MaterialTheme.typography.titleLarge)
+                        Text(text = stringResource(R.string.icon_profile), style = MaterialTheme.typography.titleLarge)
                     }
                 }
             )
@@ -91,28 +94,28 @@ fun HomeScreen(
             OutlinedTextField(
                 value = uiState.searchQuery,
                 onValueChange = onSearchChange,
-                label = { Text("Search tasks") },
+                label = { Text(stringResource(R.string.search_hint)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
             )
 
-            SectionHeader(title = "Categories")
+            SectionHeader(title = stringResource(R.string.section_categories))
 
             LazyRow(horizontalArrangement = Arrangement.spacedBy(Spacing.Small)) {
                 items(uiState.categories) { category ->
                     CategoryChip(
-                        category = category,
+                        category = if (category == ALL_CATEGORY) stringResource(R.string.category_all) else category,
                         selected = uiState.selectedCategory == category,
                         onClick = { onCategorySelected(category) }
                     )
                 }
             }
 
-            SectionHeader(title = "Your tasks")
+            SectionHeader(title = stringResource(R.string.section_your_tasks))
 
             when (val state = uiState.tasksState) {
                 TasksState.Loading -> LoadingState()
-                is TasksState.Error -> ErrorState(message = state.message, onRetry = onRetry)
+                is TasksState.Error -> ErrorState(messageRes = state.messageRes, onRetry = onRetry)
                 is TasksState.Success -> {
                     if (uiState.visibleTasks.isEmpty()) {
                         EmptyState()
@@ -147,7 +150,7 @@ fun LoadingState() {
 }
 
 @Composable
-fun ErrorState(message: String, onRetry: () -> Unit) {
+fun ErrorState(@StringRes messageRes: Int, onRetry: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -156,12 +159,12 @@ fun ErrorState(message: String, onRetry: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(Spacing.Small)
     ) {
         Text(
-            text = message,
+            text = stringResource(messageRes),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.error,
             textAlign = TextAlign.Center
         )
-        Button(onClick = onRetry) { Text("Retry") }
+        Button(onClick = onRetry) { Text(stringResource(R.string.button_retry)) }
     }
 }
 
@@ -174,7 +177,7 @@ fun EmptyState() {
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "No tasks found. You're all caught up!",
+            text = stringResource(R.string.empty_tasks),
             style = MaterialTheme.typography.bodyLarge
         )
     }
@@ -227,5 +230,5 @@ fun HomeEmptyPreview() {
 @Preview(name = "Error", showBackground = true)
 @Composable
 fun HomeErrorPreview() {
-    HomePreview(HomeUiState(tasksState = TasksState.Error("No internet connection. Check your Wi-Fi and try again.")))
+    HomePreview(HomeUiState(tasksState = TasksState.Error(R.string.error_no_internet)))
 }

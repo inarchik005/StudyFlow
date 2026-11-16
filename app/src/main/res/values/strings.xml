@@ -1,3 +1,51 @@
 <resources>
     <string name="app_name">StudyFlow</string>
+
+    <string name="icon_back">←</string>
+    <string name="icon_timer">⏱</string>
+    <string name="icon_profile">👤</string>
+    <string name="button_retry">Retry</string>
+    <string name="button_ok">OK</string>
+
+    <string name="search_hint">Search tasks</string>
+    <string name="section_categories">Categories</string>
+    <string name="section_your_tasks">Your tasks</string>
+    <string name="category_all">All</string>
+    <string name="empty_tasks">No tasks found. You\'re all caught up!</string>
+    <string name="error_no_internet">No internet connection. Check your Wi-Fi and try again.</string>
+    <string name="error_load_tasks">Could not load tasks. Please try again.</string>
+
+    <string name="task_due">Due: %1$s</string>
+    <string name="task_favorite">★ Favorite</string>
+    <string name="task_add_favorite">☆ Add favorite</string>
+
+    <string name="detail_title">Task Details</string>
+    <string name="detail_image_description">StudyFlow study icon</string>
+    <string name="label_subject">Subject</string>
+    <string name="label_deadline">Deadline</string>
+    <string name="label_priority">Priority</string>
+    <string name="favorite_added">★ Added to favorites</string>
+    <string name="favorite_add">☆ Add to favorites</string>
+
+    <string name="profile_title">Profile</string>
+    <string name="profile_image_description">StudyFlow profile icon</string>
+    <string name="profile_name">Inara</string>
+    <string name="section_statistics">Study Statistics</string>
+    <string name="stat_completed">Completed tasks</string>
+    <string name="stat_in_progress">Tasks in progress</string>
+    <string name="stat_subjects">Subjects</string>
+
+    <string name="timer_title">Study Timer</string>
+    <string name="timer_finished">Time\'s up! Take a short break.</string>
+    <string name="timer_seconds">%1$d sec</string>
+    <string name="timer_minutes">%1$d min</string>
+    <string name="button_start">Start</string>
+    <string name="button_pause">Pause</string>
+    <string name="button_reset">Reset</string>
+    <string name="button_open_settings">Open settings</string>
+    <string name="timer_permission_denied">Notifications are off, so you won\'t get an alert when time is up. You can turn them on in Settings.</string>
+
+    <string name="notification_channel_name">Study timer</string>
+    <string name="notification_title">Time\'s up!</string>
+    <string name="notification_text">Your study session is finished. Take a short break.</string>
 </resources>

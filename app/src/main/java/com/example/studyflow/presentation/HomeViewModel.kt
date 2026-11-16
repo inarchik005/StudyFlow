@@ -1,5 +1,6 @@
 package com.example.studyflow.presentation
 
+import com.example.studyflow.R
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -39,12 +40,12 @@ class HomeViewModel(
                 throw e
             } catch (e: Exception) {
                 Log.e("HomeViewModel", "Failed to load tasks", e)
-                val message = if (e is IOException) {
-                    "No internet connection. Check your Wi-Fi and try again."
+                val messageRes = if (e is IOException) {
+                    R.string.error_no_internet
                 } else {
-                    "Could not load tasks: ${e.message}"
+                    R.string.error_load_tasks
                 }
-                _uiState.update { it.copy(tasksState = TasksState.Error(message)) }
+                _uiState.update { it.copy(tasksState = TasksState.Error(messageRes)) }
             }
         }
     }
@@ -84,7 +85,7 @@ class HomeViewModel(
         val query = searchQuery.trim()
         return copy(
             visibleTasks = allTasks.filter { task ->
-                (selectedCategory == "All" || task.subject == selectedCategory) &&
+                (selectedCategory == ALL_CATEGORY || task.subject == selectedCategory) &&
                     (query.isEmpty() || task.title.contains(query, ignoreCase = true) ||
                         task.subject.contains(query, ignoreCase = true))
             }

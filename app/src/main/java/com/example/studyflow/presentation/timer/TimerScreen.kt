@@ -1,5 +1,7 @@
 package com.example.studyflow.presentation.timer
 
+import com.example.studyflow.R
+import androidx.compose.ui.res.stringResource
 import android.Manifest
 import android.content.Intent
 import android.content.res.Configuration
@@ -93,10 +95,10 @@ fun TimerScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Study Timer") },
+                title = { Text(stringResource(R.string.timer_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Text(text = "←", style = MaterialTheme.typography.headlineSmall)
+                        Text(text = stringResource(R.string.icon_back), style = MaterialTheme.typography.headlineSmall)
                     }
                 }
             )
@@ -136,7 +138,7 @@ fun TimerScreen(
 
             if (uiState.isFinished) {
                 Text(
-                    text = "Time's up! Take a short break.",
+                    text = stringResource(R.string.timer_finished),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -144,16 +146,16 @@ fun TimerScreen(
 
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.Medium)) {
                 if (uiState.isRunning) {
-                    Button(onClick = onPauseClick) { Text("Pause") }
+                    Button(onClick = onPauseClick) { Text(stringResource(R.string.button_pause)) }
                 } else {
-                    Button(onClick = onStartClick) { Text("Start") }
+                    Button(onClick = onStartClick) { Text(stringResource(R.string.button_start)) }
                 }
-                OutlinedButton(onClick = onResetClick) { Text("Reset") }
+                OutlinedButton(onClick = onResetClick) { Text(stringResource(R.string.button_reset)) }
             }
 
-            if (uiState.errorMessage != null) {
+            if (uiState.errorMessageRes != null) {
                 PermissionErrorCard(
-                    message = uiState.errorMessage,
+                    message = stringResource(uiState.errorMessageRes),
                     onOpenSettingsClick = onOpenSettingsClick,
                     onDismiss = onDismissError
                 )
@@ -185,8 +187,8 @@ fun PermissionErrorCard(
                 textAlign = TextAlign.Start
             )
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-                TextButton(onClick = onOpenSettingsClick) { Text("Open settings") }
-                TextButton(onClick = onDismiss) { Text("OK") }
+                TextButton(onClick = onOpenSettingsClick) { Text(stringResource(R.string.button_open_settings)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.button_ok)) }
             }
         }
     }
@@ -198,8 +200,13 @@ private fun formatTime(totalSeconds: Int): String {
     return "%02d:%02d".format(minutes, seconds)
 }
 
+@Composable
 private fun durationLabel(seconds: Int): String {
-    return if (seconds < 60) "$seconds sec" else "${seconds / 60} min"
+    return if (seconds < 60) {
+        stringResource(R.string.timer_seconds, seconds)
+    } else {
+        stringResource(R.string.timer_minutes, seconds / 60)
+    }
 }
 
 @Composable
@@ -233,7 +240,7 @@ fun TimerDeniedPreview() {
             remainingSeconds = 0,
             isFinished = true,
             notificationsAllowed = false,
-            errorMessage = TimerViewModel.PERMISSION_DENIED_MESSAGE
+            errorMessageRes = R.string.timer_permission_denied
         )
     )
 }

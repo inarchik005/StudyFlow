@@ -1,5 +1,6 @@
 package com.example.studyflow
 
+import androidx.compose.ui.res.stringResource
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -158,7 +159,7 @@ fun DetailScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Task Details"
+                        text = stringResource(R.string.detail_title)
                     )
                 },
                 navigationIcon = {
@@ -166,7 +167,7 @@ fun DetailScreen(
                         onClick = onBackClick
                     ) {
                         Text(
-                            text = "←",
+                            text = stringResource(R.string.icon_back),
                             style = MaterialTheme.typography.headlineSmall
                         )
                     }
@@ -189,7 +190,7 @@ fun DetailScreen(
                 painter = painterResource(
                     id = R.drawable.study_flow_icon
                 ),
-                contentDescription = "StudyFlow study icon",
+                contentDescription = stringResource(R.string.detail_image_description),
                 modifier = Modifier
                     .size(100.dp)
                     .align(Alignment.CenterHorizontally)
@@ -203,17 +204,17 @@ fun DetailScreen(
             )
 
             InfoRow(
-                label = "Subject",
+                label = stringResource(R.string.label_subject),
                 value = task.subject
             )
 
             InfoRow(
-                label = "Deadline",
+                label = stringResource(R.string.label_deadline),
                 value = task.deadline
             )
 
             InfoRow(
-                label = "Priority",
+                label = stringResource(R.string.label_priority),
                 value = task.priority
             )
 
@@ -228,9 +229,9 @@ fun DetailScreen(
             ) {
                 Text(
                     text = if (isFavorite) {
-                        "★ Added to favorites"
+                        stringResource(R.string.favorite_added)
                     } else {
-                        "☆ Add to favorites"
+                        stringResource(R.string.favorite_add)
                     }
                 )
             }
@@ -248,14 +249,14 @@ fun ProfileScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text("Profile")
+                    Text(stringResource(R.string.profile_title))
                 },
                 navigationIcon = {
                     IconButton(
                         onClick = onBackClick
                     ) {
                         Text(
-                            text = "←",
+                            text = stringResource(R.string.icon_back),
                             style = MaterialTheme.typography.headlineSmall
                         )
                     }
@@ -279,31 +280,31 @@ fun ProfileScreen(
                 painter = painterResource(
                     id = R.drawable.study_flow_icon
                 ),
-                contentDescription = "StudyFlow profile icon",
+                contentDescription = stringResource(R.string.profile_image_description),
                 modifier = Modifier.size(110.dp)
             )
 
             Text(
-                text = "Inara",
+                text = stringResource(R.string.profile_name),
                 style = MaterialTheme.typography.headlineMedium
             )
 
             SectionHeader(
-                title = "Study Statistics"
+                title = stringResource(R.string.section_statistics)
             )
 
             StatCard(
-                title = "Completed tasks",
+                title = stringResource(R.string.stat_completed),
                 value = "12"
             )
 
             StatCard(
-                title = "Tasks in progress",
+                title = stringResource(R.string.stat_in_progress),
                 value = "5"
             )
 
             StatCard(
-                title = "Subjects",
+                title = stringResource(R.string.stat_subjects),
                 value = "6"
             )
         }
@@ -352,11 +353,11 @@ fun TaskCard(
             )
 
             Text(
-                text = "Due: ${task.deadline}",
+                text = stringResource(R.string.task_due, task.deadline),
                 style = MaterialTheme.typography.bodyMedium
             )
             TextButton(onClick = onFavoriteClick) {
-                Text(if (isFavorite) "★ Favorite" else "☆ Add favorite")
+                Text(if (isFavorite) stringResource(R.string.task_favorite) else stringResource(R.string.task_add_favorite))
             }
         }
     }
