@@ -16,7 +16,6 @@ import kotlinx.coroutines.launch
 import java.io.IOException
 
 class HomeViewModel(
-    // The ViewModel only knows the interface from domain, not Retrofit.
     private val repository: TaskRepository = TaskRepositoryImpl(RetrofitInstance.api)
 ) : ViewModel() {
 
@@ -37,7 +36,7 @@ class HomeViewModel(
                     it.copy(tasksState = TasksState.Success(tasks)).withVisibleTasks()
                 }
             } catch (e: CancellationException) {
-                throw e // the coroutine was cancelled, this is not a real error
+                throw e
             } catch (e: Exception) {
                 Log.e("HomeViewModel", "Failed to load tasks", e)
                 val message = if (e is IOException) {

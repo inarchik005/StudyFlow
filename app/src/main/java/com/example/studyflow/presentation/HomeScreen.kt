@@ -33,7 +33,6 @@ import com.example.studyflow.TaskCard
 import com.example.studyflow.domain.model.StudyTask
 import com.example.studyflow.ui.theme.StudyFlowTheme
 
-// Connects the ViewModel to the stateless screen.
 @Composable
 fun HomeRoute(
     viewModel: HomeViewModel,
@@ -105,7 +104,6 @@ fun HomeScreen(
 
             SectionHeader(title = "Your tasks")
 
-            // One branch for every network state.
             when (val state = uiState.tasksState) {
                 TasksState.Loading -> LoadingState()
                 is TasksState.Error -> ErrorState(message = state.message, onRetry = onRetry)
@@ -175,8 +173,6 @@ fun EmptyState() {
         )
     }
 }
-
-// ---------- Previews: fake states, no network needed ----------
 
 val previewTasks = listOf(
     StudyTask(1, "Complete Android Development homework", "Android", "Nov 10",
