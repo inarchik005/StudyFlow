@@ -46,6 +46,8 @@ import com.example.studyflow.presentation.HomeViewModel
 import com.example.studyflow.ui.theme.StudyFlowTheme
 import com.example.studyflow.domain.model.StudyTask
 import com.example.studyflow.presentation.HomeRoute
+import com.example.studyflow.presentation.timer.TimerRoute
+import com.example.studyflow.presentation.timer.TimerViewModel
 import com.example.studyflow.presentation.previewTasks
 
 object Spacing {
@@ -80,6 +82,7 @@ class MainActivity : ComponentActivity() {
 fun StudyFlowApp() {
     val navController = rememberNavController()
     val homeViewModel: HomeViewModel = viewModel()
+    val timerViewModel: TimerViewModel = viewModel()
     val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
 
     NavHost(
@@ -94,6 +97,9 @@ fun StudyFlowApp() {
                 },
                 onProfileClick = {
                     navController.navigate("profile")
+                },
+                onTimerClick = {
+                    navController.navigate("timer")
                 }
             )
         }
@@ -119,6 +125,13 @@ fun StudyFlowApp() {
                     }
                 )
             }
+        }
+
+        composable("timer") {
+            TimerRoute(
+                viewModel = timerViewModel,
+                onBackClick = { navController.popBackStack() }
+            )
         }
 
         composable("profile") {

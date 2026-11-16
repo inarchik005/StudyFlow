@@ -37,7 +37,8 @@ import com.example.studyflow.ui.theme.StudyFlowTheme
 fun HomeRoute(
     viewModel: HomeViewModel,
     onTaskClick: (Int) -> Unit,
-    onProfileClick: () -> Unit
+    onProfileClick: () -> Unit,
+    onTimerClick: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     HomeScreen(
@@ -47,7 +48,8 @@ fun HomeRoute(
         onFavouriteClick = viewModel::onFavouriteClick,
         onRetry = viewModel::onRetry,
         onTaskClick = onTaskClick,
-        onProfileClick = onProfileClick
+        onProfileClick = onProfileClick,
+        onTimerClick = onTimerClick
     )
 }
 
@@ -60,7 +62,8 @@ fun HomeScreen(
     onFavouriteClick: (Int) -> Unit,
     onRetry: () -> Unit,
     onTaskClick: (Int) -> Unit,
-    onProfileClick: () -> Unit
+    onProfileClick: () -> Unit,
+    onTimerClick: () -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -69,6 +72,9 @@ fun HomeScreen(
                     Text(text = "StudyFlow", style = MaterialTheme.typography.headlineSmall)
                 },
                 actions = {
+                    IconButton(onClick = onTimerClick) {
+                        Text(text = "⏱", style = MaterialTheme.typography.titleLarge)
+                    }
                     IconButton(onClick = onProfileClick) {
                         Text(text = "👤", style = MaterialTheme.typography.titleLarge)
                     }
@@ -189,7 +195,7 @@ private fun HomePreview(uiState: HomeUiState) {
         HomeScreen(
             uiState = uiState,
             onSearchChange = {}, onCategorySelected = {}, onFavouriteClick = {},
-            onRetry = {}, onTaskClick = {}, onProfileClick = {}
+            onRetry = {}, onTaskClick = {}, onProfileClick = {}, onTimerClick = {}
         )
     }
 }
