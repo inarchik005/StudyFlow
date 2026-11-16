@@ -5,8 +5,6 @@ import com.example.studyflow.data.remote.TaskDto
 import com.example.studyflow.domain.model.StudyTask
 import com.example.studyflow.domain.repository.TaskRepository
 
-// Implements the domain contract using the network.
-// 1) calls the API  2) turns every TaskDto into a StudyTask.
 class TaskRepositoryImpl(
     private val api: TaskApi
 ) : TaskRepository {
