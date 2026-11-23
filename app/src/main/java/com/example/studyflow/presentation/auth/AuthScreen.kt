@@ -40,6 +40,7 @@ fun AuthRoute(
         onEmailChange = viewModel::onEmailChange,
         onPasswordChange = viewModel::onPasswordChange,
         onSignUpClick = viewModel::onSignUp,
+        onSignInClick = viewModel::onSignIn,
         onSignOutClick = viewModel::onSignOut,
         onBackClick = onBackClick
     )
@@ -52,6 +53,7 @@ fun AuthScreen(
     onEmailChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onSignUpClick: () -> Unit,
+    onSignInClick: () -> Unit,
     onSignOutClick: () -> Unit,
     onBackClick: () -> Unit
 ) {
@@ -107,7 +109,10 @@ fun AuthScreen(
                 if (uiState.isLoading) {
                     CircularProgressIndicator()
                 } else {
-                    Button(onClick = onSignUpClick, modifier = Modifier.fillMaxWidth()) {
+                    Button(onClick = onSignInClick, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.auth_sign_in))
+                    }
+                    OutlinedButton(onClick = onSignUpClick, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.auth_sign_up))
                     }
                 }
@@ -137,7 +142,7 @@ fun AuthScreenPreview() {
     StudyFlowTheme {
         AuthScreen(
             uiState = AuthUiState(),
-            onEmailChange = {}, onPasswordChange = {}, onSignUpClick = {},
+            onEmailChange = {}, onPasswordChange = {}, onSignUpClick = {}, onSignInClick = {},
             onSignOutClick = {}, onBackClick = {}
         )
     }
