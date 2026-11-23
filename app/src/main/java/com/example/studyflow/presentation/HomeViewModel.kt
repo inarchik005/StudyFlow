@@ -4,8 +4,6 @@ import com.example.studyflow.R
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.studyflow.data.remote.RetrofitInstance
-import com.example.studyflow.data.repository.TaskRepositoryImpl
 import com.example.studyflow.domain.model.StudyTask
 import com.example.studyflow.domain.repository.TaskRepository
 import kotlinx.coroutines.CancellationException
@@ -17,7 +15,7 @@ import kotlinx.coroutines.launch
 import java.io.IOException
 
 class HomeViewModel(
-    private val repository: TaskRepository = TaskRepositoryImpl(RetrofitInstance.api)
+    private val repository: TaskRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())

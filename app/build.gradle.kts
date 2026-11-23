@@ -56,4 +56,8 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.10.2")
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp.logging)
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.android)
+    implementation(libs.koin.androidx.compose)
 }

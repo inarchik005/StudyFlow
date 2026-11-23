@@ -175,6 +175,26 @@ ViewModel sets `Success(tasks)`. If the request fails (no internet → `IOExcept
 Retry shows "No internet connection…" and the app does not crash. `INTERNET`
 permission is declared in `AndroidManifest.xml`.
 
+## SIS 6 — Dependency injection with Koin
+
+No class builds its own dependencies anymore. Koin creates them once and passes
+them in through constructors.
+
+```
+app/src/main/java/com/example/studyflow/
+├── StudyFlowApplication.kt   # startKoin { androidContext; modules(networkModule, appModule) }
+└── di/
+    ├── NetworkModule.kt      # single: OkHttpClient (logging), Retrofit, TaskApi
+    └── AppModule.kt          # single<TaskRepository> -> TaskRepositoryImpl, TimerNotifier;
+                              # viewModel: HomeViewModel, TimerViewModel
+```
+
+- `TaskRepositoryImpl(api: TaskApi)` receives the API in its constructor.
+- `HomeViewModel(repository: TaskRepository)` depends on the interface, not the Impl.
+- `TimerViewModel(notifier: TimerNotifier)` no longer extends `AndroidViewModel`.
+- Screens get ViewModels with `koinViewModel()`; `RetrofitInstance` was deleted.
+- `StudyFlowApplication` is registered in `AndroidManifest.xml` (`android:name`).
+
 ## Author
 
 Inara — Information Systems student, Android Development course, SIS1.
