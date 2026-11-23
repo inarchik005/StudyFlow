@@ -47,6 +47,7 @@ import com.example.studyflow.presentation.HomeViewModel
 import com.example.studyflow.ui.theme.StudyFlowTheme
 import com.example.studyflow.domain.model.StudyTask
 import com.example.studyflow.presentation.HomeRoute
+import com.example.studyflow.presentation.auth.AuthRoute
 import com.example.studyflow.presentation.timer.TimerRoute
 import com.example.studyflow.presentation.timer.TimerViewModel
 import com.example.studyflow.presentation.previewTasks
@@ -139,7 +140,16 @@ fun StudyFlowApp() {
             ProfileScreen(
                 onBackClick = {
                     navController.popBackStack()
+                },
+                onAccountClick = {
+                    navController.navigate("auth")
                 }
+            )
+        }
+
+        composable("auth") {
+            AuthRoute(
+                onBackClick = { navController.popBackStack() }
             )
         }
     }
@@ -242,7 +252,8 @@ fun DetailScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onAccountClick: () -> Unit
 ) {
 
     Scaffold(
@@ -307,6 +318,13 @@ fun ProfileScreen(
                 title = stringResource(R.string.stat_subjects),
                 value = "6"
             )
+
+            Button(
+                onClick = onAccountClick,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.auth_title))
+            }
         }
     }
 }
@@ -473,7 +491,8 @@ fun ProfileScreenPreview() {
 
     StudyFlowTheme {
         ProfileScreen(
-            onBackClick = {}
+            onBackClick = {},
+            onAccountClick = {}
         )
     }
 }
