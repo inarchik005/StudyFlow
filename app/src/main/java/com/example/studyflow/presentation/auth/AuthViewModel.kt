@@ -37,10 +37,7 @@ class AuthViewModel(
 
     fun onSignUp() {
         val state = _uiState.value
-        if (state.email.isBlank() || state.password.length < 6) {
-            _uiState.update { it.copy(errorRes = R.string.auth_error_invalid_input) }
-            return
-        }
+        if (!isInputValid(state)) return
         _uiState.update { it.copy(isLoading = true, errorRes = null, errorText = null) }
         auth.createUserWithEmailAndPassword(state.email, state.password)
             .addOnCompleteListener { task ->
@@ -58,6 +55,36 @@ class AuthViewModel(
                     }
                 }
             }
+    }
+
+    fun onSignIn() {
+        val state = _uiState.value
+        if (!isInputValid(state)) return
+        _uiState.update { it.copy(isLoading = true, errorRes = null, errorText = null) }
+        auth.signInWithEmailAndPassword(state.email, state.password)
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    _uiState.update {
+                        it.copy(isLoading = false, signedInEmail = auth.currentUser?.email, password = "")
+                    }
+                } else {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            errorRes = R.string.auth_error_sign_in,
+                            errorText = task.exception?.localizedMessage
+                        )
+                    }
+                }
+            }
+    }
+
+    private fun isInputValid(state: AuthUiState): Boolean {
+        if (state.email.isBlank() || state.password.length < 6) {
+            _uiState.update { it.copy(errorRes = R.string.auth_error_invalid_input) }
+            return false
+        }
+        return true
     }
 
     fun onSignOut() {
