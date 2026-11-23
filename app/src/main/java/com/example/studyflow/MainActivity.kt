@@ -42,7 +42,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.androidx.compose.koinViewModel
 import com.example.studyflow.presentation.HomeViewModel
 import com.example.studyflow.ui.theme.StudyFlowTheme
 import com.example.studyflow.domain.model.StudyTask
@@ -82,8 +82,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun StudyFlowApp() {
     val navController = rememberNavController()
-    val homeViewModel: HomeViewModel = viewModel()
-    val timerViewModel: TimerViewModel = viewModel()
+    val homeViewModel: HomeViewModel = koinViewModel()
+    val timerViewModel: TimerViewModel = koinViewModel()
     val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
 
     NavHost(

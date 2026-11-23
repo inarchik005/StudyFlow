@@ -1,9 +1,8 @@
 package com.example.studyflow.presentation.timer
 
 import com.example.studyflow.R
-import android.app.Application
 import android.util.Log
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.studyflow.notification.TimerNotifier
 import kotlinx.coroutines.Job
@@ -14,9 +13,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class TimerViewModel(application: Application) : AndroidViewModel(application) {
-
-    private val notifier = TimerNotifier(application)
+class TimerViewModel(
+    private val notifier: TimerNotifier
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
         TimerUiState(notificationsAllowed = notifier.hasPermission())
