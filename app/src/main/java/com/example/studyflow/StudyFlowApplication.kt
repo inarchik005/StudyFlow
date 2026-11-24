@@ -2,6 +2,7 @@ package com.example.studyflow
 
 import android.app.Application
 import com.example.studyflow.di.appModule
+import com.example.studyflow.di.firebaseModule
 import com.example.studyflow.di.networkModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -14,7 +15,7 @@ class StudyFlowApplication : Application() {
         startKoin {
             androidLogger()
             androidContext(this@StudyFlowApplication)
-            modules(networkModule, appModule)
+            modules(networkModule, firebaseModule, appModule)
         }
     }
 }
