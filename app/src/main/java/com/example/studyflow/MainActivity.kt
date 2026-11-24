@@ -30,6 +30,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -47,7 +48,8 @@ import com.example.studyflow.presentation.HomeViewModel
 import com.example.studyflow.ui.theme.StudyFlowTheme
 import com.example.studyflow.domain.model.StudyTask
 import com.example.studyflow.presentation.HomeRoute
-import com.example.studyflow.presentation.auth.AuthRoute
+import com.example.studyflow.presentation.auth.LoginRoute
+import com.example.studyflow.presentation.auth.LoginViewModel
 import com.example.studyflow.presentation.timer.TimerRoute
 import com.example.studyflow.presentation.timer.TimerViewModel
 import com.example.studyflow.presentation.previewTasks
@@ -85,12 +87,27 @@ fun StudyFlowApp() {
     val navController = rememberNavController()
     val homeViewModel: HomeViewModel = koinViewModel()
     val timerViewModel: TimerViewModel = koinViewModel()
+    val loginViewModel: LoginViewModel = koinViewModel()
     val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
+    val startDestination = remember {
+        if (loginViewModel.uiState.value.isSignedIn) "home" else "login"
+    }
 
     NavHost(
         navController = navController,
-        startDestination = "home"
+        startDestination = startDestination
     ) {
+        composable("login") {
+            LoginRoute(
+                viewModel = loginViewModel,
+                onSignedIn = {
+                    navController.navigate("home") {
+                        popUpTo("login") { inclusive = true }
+                    }
+                }
+            )
+        }
+
         composable("home") {
             HomeRoute(
                 viewModel = homeViewModel,
@@ -141,15 +158,12 @@ fun StudyFlowApp() {
                 onBackClick = {
                     navController.popBackStack()
                 },
-                onAccountClick = {
-                    navController.navigate("auth")
+                onSignOutClick = {
+                    loginViewModel.onSignOut()
+                    navController.navigate("login") {
+                        popUpTo(navController.graph.id) { inclusive = true }
+                    }
                 }
-            )
-        }
-
-        composable("auth") {
-            AuthRoute(
-                onBackClick = { navController.popBackStack() }
             )
         }
     }
@@ -253,7 +267,7 @@ fun DetailScreen(
 @Composable
 fun ProfileScreen(
     onBackClick: () -> Unit,
-    onAccountClick: () -> Unit
+    onSignOutClick: () -> Unit
 ) {
 
     Scaffold(
@@ -320,10 +334,10 @@ fun ProfileScreen(
             )
 
             Button(
-                onClick = onAccountClick,
+                onClick = onSignOutClick,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(stringResource(R.string.auth_title))
+                Text(stringResource(R.string.auth_sign_out))
             }
         }
     }
@@ -492,7 +506,7 @@ fun ProfileScreenPreview() {
     StudyFlowTheme {
         ProfileScreen(
             onBackClick = {},
-            onAccountClick = {}
+            onSignOutClick = {}
         )
     }
 }
