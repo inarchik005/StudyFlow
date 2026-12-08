@@ -25,6 +25,18 @@ class TimerNotifier(private val context: Context) {
     }
 
     fun showTimeUp(): Boolean {
+        return showMessage(
+            title = context.getString(R.string.notification_title),
+            body = context.getString(R.string.notification_text),
+            notificationId = TIMER_NOTIFICATION_ID
+        )
+    }
+
+    fun showMessage(
+        title: String,
+        body: String,
+        notificationId: Int = System.currentTimeMillis().toInt()
+    ): Boolean {
         if (!hasPermission()) return false
         createChannel()
 
@@ -35,27 +47,27 @@ class TimerNotifier(private val context: Context) {
             PendingIntent.FLAG_IMMUTABLE
         )
 
-        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+        val notification = NotificationCompat.Builder(context, context.getString(R.string.notification_channel_id))
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-            .setContentTitle(context.getString(R.string.notification_title))
-            .setContentText(context.getString(R.string.notification_text))
+            .setContentTitle(title)
+            .setContentText(body)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setContentIntent(openAppIntent)
             .setAutoCancel(true)
             .build()
 
         return try {
-            NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
+            NotificationManagerCompat.from(context).notify(notificationId, notification)
             true
         } catch (e: SecurityException) {
             false
         }
     }
 
-    private fun createChannel() {
+    fun createChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(
-            CHANNEL_ID,
+            context.getString(R.string.notification_channel_id),
             context.getString(R.string.notification_channel_name),
             NotificationManager.IMPORTANCE_HIGH
         )
@@ -64,7 +76,6 @@ class TimerNotifier(private val context: Context) {
     }
 
     companion object {
-        private const val CHANNEL_ID = "study_timer"
-        private const val NOTIFICATION_ID = 1
+        private const val TIMER_NOTIFICATION_ID = 1
     }
 }
