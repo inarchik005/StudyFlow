@@ -1,5 +1,6 @@
 package com.example.studyflow.presentation.timer
 
+import com.example.studyflow.ui.theme.GradientTopAppBar
 import com.example.studyflow.R
 import androidx.compose.ui.res.stringResource
 import android.Manifest
@@ -94,7 +95,7 @@ fun TimerScreen(
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(
+            GradientTopAppBar(
                 title = { Text(stringResource(R.string.timer_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {

@@ -6,7 +6,14 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+private val Default = Typography()
+
 val Typography = Typography(
+    headlineMedium = Default.headlineMedium.copy(fontWeight = FontWeight.Bold),
+    headlineSmall = Default.headlineSmall.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp),
+    titleLarge = Default.titleLarge.copy(fontWeight = FontWeight.Bold),
+    titleMedium = Default.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+    labelLarge = Default.labelLarge.copy(fontWeight = FontWeight.SemiBold),
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Normal,

@@ -75,4 +75,5 @@
     <string name="error_save_task">Could not save the change. Try again.</string>
     <string name="error_import">Could not import tasks. Try again.</string>
     <string name="error_permission">You don\'t have access to these tasks.</string>
+    <string name="logo_description">StudyFlow logo</string>
 </resources>

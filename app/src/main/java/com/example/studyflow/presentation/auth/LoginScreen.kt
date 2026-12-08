@@ -1,11 +1,16 @@
 package com.example.studyflow.presentation.auth
 
+import com.example.studyflow.ui.theme.GradientTopAppBar
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -80,7 +85,7 @@ fun LoginScreen(
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text(stringResource(R.string.login_title)) })
+            GradientTopAppBar(title = { Text(stringResource(R.string.login_title)) })
         }
     ) { innerPadding ->
         Column(
@@ -91,6 +96,13 @@ fun LoginScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.Medium)
         ) {
+            Image(
+                painter = painterResource(R.drawable.study_flow_icon),
+                contentDescription = stringResource(R.string.logo_description),
+                modifier = Modifier
+                    .padding(vertical = Spacing.Large)
+                    .size(112.dp)
+            )
             OutlinedTextField(
                 value = uiState.email,
                 onValueChange = onEmailChange,

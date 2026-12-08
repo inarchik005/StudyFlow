@@ -1,5 +1,6 @@
 package com.example.studyflow.presentation
 
+import com.example.studyflow.ui.theme.GradientTopAppBar
 import android.content.res.Configuration
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -102,7 +103,7 @@ fun HomeScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
+            GradientTopAppBar(
                 title = {
                     Text(text = stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
                 },
@@ -117,7 +118,11 @@ fun HomeScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { showAddDialog = true }) {
+            FloatingActionButton(
+                onClick = { showAddDialog = true },
+                containerColor = MaterialTheme.colorScheme.secondary,
+                contentColor = MaterialTheme.colorScheme.onSecondary
+            ) {
                 Text(text = stringResource(R.string.icon_add), style = MaterialTheme.typography.headlineSmall)
             }
         },
