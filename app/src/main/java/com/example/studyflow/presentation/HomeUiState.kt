@@ -17,5 +17,7 @@ data class HomeUiState(
     val categories: List<String> = listOf(ALL_CATEGORY, "Math", "Programming", "Android", "University", "AI", "Languages", "Cybersecurity"),
     val searchQuery: String = "",
     val selectedCategory: String = ALL_CATEGORY,
-    val favoriteTaskIds: Set<Int> = emptySet()
+    val favoriteTaskIds: Set<String> = emptySet(),
+    val isImporting: Boolean = false,
+    @StringRes val messageRes: Int? = null
 )

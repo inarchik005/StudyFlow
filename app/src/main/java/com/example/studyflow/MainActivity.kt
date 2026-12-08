@@ -21,6 +21,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -29,11 +30,13 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -44,6 +47,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
+import com.example.studyflow.domain.analytics.AnalyticsTracker
+import com.example.studyflow.presentation.TasksState
 import com.example.studyflow.presentation.HomeViewModel
 import com.example.studyflow.ui.theme.StudyFlowTheme
 import com.example.studyflow.domain.model.StudyTask
@@ -88,7 +94,7 @@ fun StudyFlowApp() {
     val homeViewModel: HomeViewModel = koinViewModel()
     val timerViewModel: TimerViewModel = koinViewModel()
     val loginViewModel: LoginViewModel = koinViewModel()
-    val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
+    val analytics: AnalyticsTracker = koinInject()
     val startDestination = remember {
         if (loginViewModel.uiState.value.isSignedIn) "home" else "login"
     }
@@ -98,9 +104,11 @@ fun StudyFlowApp() {
         startDestination = startDestination
     ) {
         composable("login") {
+            LaunchedEffect(Unit) { analytics.logScreenView("login") }
             LoginRoute(
                 viewModel = loginViewModel,
                 onSignedIn = {
+                    homeViewModel.onRetry()
                     navController.navigate("home") {
                         popUpTo("login") { inclusive = true }
                     }
@@ -109,6 +117,7 @@ fun StudyFlowApp() {
         }
 
         composable("home") {
+            LaunchedEffect(Unit) { analytics.logScreenView("home") }
             HomeRoute(
                 viewModel = homeViewModel,
                 onTaskClick = { taskId ->
@@ -127,12 +136,14 @@ fun StudyFlowApp() {
             route = "details/{taskId}",
             arguments = listOf(
                 navArgument("taskId") {
-                    type = NavType.IntType
+                    type = NavType.StringType
                 }
             )
         ) { backStackEntry ->
-            val taskId = backStackEntry.arguments?.getInt("taskId") ?: 1
-            val task = homeViewModel.getTask(taskId)
+            LaunchedEffect(Unit) { analytics.logScreenView("task_details") }
+            val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
+            val taskId = backStackEntry.arguments?.getString("taskId").orEmpty()
+            val task = (uiState.tasksState as? TasksState.Success)?.tasks?.firstOrNull { it.id == taskId }
 
             if (task != null) {
                 DetailScreen(
@@ -147,6 +158,7 @@ fun StudyFlowApp() {
         }
 
         composable("timer") {
+            LaunchedEffect(Unit) { analytics.logScreenView("timer") }
             TimerRoute(
                 viewModel = timerViewModel,
                 onBackClick = { navController.popBackStack() }
@@ -154,6 +166,7 @@ fun StudyFlowApp() {
         }
 
         composable("profile") {
+            LaunchedEffect(Unit) { analytics.logScreenView("profile") }
             ProfileScreen(
                 onBackClick = {
                     navController.popBackStack()
@@ -348,7 +361,9 @@ fun TaskCard(
     task: StudyTask,
     onClick: () -> Unit,
     isFavorite: Boolean = false,
-    onFavoriteClick: () -> Unit = {}
+    onFavoriteClick: () -> Unit = {},
+    onDoneChange: (Boolean) -> Unit = {},
+    onDeleteClick: () -> Unit = {}
 ) {
 
     Card(
@@ -366,12 +381,19 @@ fun TaskCard(
             modifier = Modifier.padding(Spacing.Medium)
         ) {
 
-            Text(
-                text = task.title,
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(
+                    checked = task.done,
+                    onCheckedChange = onDoneChange
+                )
+                Text(
+                    text = task.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    textDecoration = if (task.done) TextDecoration.LineThrough else null,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
 
             Spacer(
                 modifier = Modifier.height(
@@ -388,8 +410,16 @@ fun TaskCard(
                 text = stringResource(R.string.task_due, task.deadline),
                 style = MaterialTheme.typography.bodyMedium
             )
-            TextButton(onClick = onFavoriteClick) {
-                Text(if (isFavorite) stringResource(R.string.task_favorite) else stringResource(R.string.task_add_favorite))
+            Row {
+                TextButton(onClick = onFavoriteClick) {
+                    Text(if (isFavorite) stringResource(R.string.task_favorite) else stringResource(R.string.task_add_favorite))
+                }
+                TextButton(onClick = onDeleteClick) {
+                    Text(
+                        text = stringResource(R.string.button_delete),
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
             }
         }
     }

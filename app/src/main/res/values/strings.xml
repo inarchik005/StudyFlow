@@ -11,7 +11,7 @@
     <string name="section_categories">Categories</string>
     <string name="section_your_tasks">Your tasks</string>
     <string name="category_all">All</string>
-    <string name="empty_tasks">No tasks found. You\'re all caught up!</string>
+    <string name="empty_tasks">No tasks here yet. Add one with + or import sample tasks.</string>
     <string name="error_no_internet">No internet connection. Check your Wi-Fi and try again.</string>
     <string name="error_load_tasks">Could not load tasks. Please try again.</string>
 
@@ -45,7 +45,8 @@
     <string name="button_open_settings">Open settings</string>
     <string name="timer_permission_denied">Notifications are off, so you won\'t get an alert when time is up. You can turn them on in Settings.</string>
 
-    <string name="notification_channel_name">Study timer</string>
+    <string name="notification_channel_id" translatable="false">studyflow_notifications</string>
+    <string name="notification_channel_name">StudyFlow notifications</string>
     <string name="notification_title">Inara</string>
     <string name="notification_text">Your study session is finished. Take a short break.</string>
 
@@ -61,4 +62,17 @@
     <string name="auth_error_email_in_use">This email already has an account.</string>
     <string name="auth_error_network">No connection. Try again.</string>
     <string name="auth_error_generic">Something went wrong. Try again.</string>
+
+    <string name="icon_add">+</string>
+    <string name="add_task_title">New task</string>
+    <string name="field_title">Title</string>
+    <string name="button_add">Add</string>
+    <string name="button_cancel">Cancel</string>
+    <string name="button_delete">Delete</string>
+    <string name="import_sample_tasks">Import sample tasks</string>
+    <string name="message_imported">Sample tasks imported</string>
+    <string name="error_empty_title">Enter a title for the task.</string>
+    <string name="error_save_task">Could not save the change. Try again.</string>
+    <string name="error_import">Could not import tasks. Try again.</string>
+    <string name="error_permission">You don\'t have access to these tasks.</string>
 </resources>
