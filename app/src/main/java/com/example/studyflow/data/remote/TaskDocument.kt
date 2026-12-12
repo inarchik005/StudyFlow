@@ -9,6 +9,7 @@ data class TaskDocument(
     val title: String = "",
     val subject: String = "",
     val deadline: String = "",
+    val dueDate: Timestamp? = null,
     val description: String = "",
     val priority: String = "Medium",
     val done: Boolean = false,

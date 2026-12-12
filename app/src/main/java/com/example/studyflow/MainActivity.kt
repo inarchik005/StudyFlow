@@ -57,6 +57,9 @@ import com.example.studyflow.presentation.HomeViewModel
 import com.example.studyflow.ui.theme.StudyFlowTheme
 import com.example.studyflow.domain.model.StudyTask
 import com.example.studyflow.presentation.HomeRoute
+import com.example.studyflow.presentation.DetailScreen
+import com.example.studyflow.presentation.ALL_CATEGORY
+import com.example.studyflow.presentation.dueText
 import com.example.studyflow.presentation.auth.LoginRoute
 import com.example.studyflow.presentation.auth.LoginViewModel
 import com.example.studyflow.presentation.timer.TimerRoute
@@ -160,7 +163,16 @@ fun StudyFlowApp() {
                 DetailScreen(
                     task = task,
                     isFavorite = task.id in uiState.favoriteTaskIds,
+                    categories = uiState.categories.filter { it != ALL_CATEGORY },
                     onFavoriteClick = { homeViewModel.onFavouriteClick(task.id) },
+                    onDoneChange = { done -> homeViewModel.onDoneChange(task, done) },
+                    onSave = { title, subject, dueDate, description ->
+                        homeViewModel.onUpdateTask(task.id, title, subject, dueDate, description)
+                    },
+                    onDelete = {
+                        homeViewModel.onDeleteTask(task.id)
+                        navController.popBackStack()
+                    },
                     onBackClick = {
                         navController.popBackStack()
                     }
@@ -189,100 +201,6 @@ fun StudyFlowApp() {
                     }
                 }
             )
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun DetailScreen(
-    task: StudyTask,
-    isFavorite: Boolean,
-    onFavoriteClick: () -> Unit,
-    onBackClick: () -> Unit
-) {
-
-    Scaffold(
-        topBar = {
-            GradientTopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.detail_title)
-                    )
-                },
-                navigationIcon = {
-                    IconButton(
-                        onClick = onBackClick
-                    ) {
-                        Text(
-                            text = stringResource(R.string.icon_back),
-                            style = MaterialTheme.typography.headlineSmall
-                        )
-                    }
-                }
-            )
-        }
-    ) { innerPadding ->
-
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(Spacing.Medium),
-            verticalArrangement = Arrangement.spacedBy(
-                Spacing.Medium
-            )
-        ) {
-
-            Image(
-                painter = painterResource(
-                    id = R.drawable.study_flow_icon
-                ),
-                contentDescription = stringResource(R.string.detail_image_description),
-                modifier = Modifier
-                    .size(100.dp)
-                    .align(Alignment.CenterHorizontally)
-            )
-
-            Text(
-                text = task.title,
-                style = MaterialTheme.typography.headlineMedium,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            InfoRow(
-                label = stringResource(R.string.label_subject),
-                value = task.subject
-            )
-
-            InfoRow(
-                label = stringResource(R.string.label_deadline),
-                value = task.deadline
-            )
-
-            InfoRow(
-                label = stringResource(R.string.label_priority),
-                value = task.priority
-            )
-
-            Text(
-                text = task.description,
-                style = MaterialTheme.typography.bodyLarge
-            )
-
-            Button(
-                onClick = onFavoriteClick,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    text = if (isFavorite) {
-                        stringResource(R.string.favorite_added)
-                    } else {
-                        stringResource(R.string.favorite_add)
-                    }
-                )
-            }
         }
     }
 }
@@ -418,9 +336,11 @@ fun TaskCard(
                 color = MaterialTheme.colorScheme.primary
             )
 
+            val overdue = task.isOverdue()
             Text(
-                text = stringResource(R.string.task_due, task.deadline),
-                style = MaterialTheme.typography.bodyMedium
+                text = stringResource(if (overdue) R.string.task_due_overdue else R.string.task_due, dueText(task)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (overdue) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
             )
             Row {
                 TextButton(onClick = onFavoriteClick) {
@@ -523,21 +443,6 @@ fun StatCard(
     }
 }
 
-@Preview(
-    showBackground = true
-)
-@Composable
-fun DetailScreenPreview() {
-
-    StudyFlowTheme {
-        DetailScreen(
-            task = previewTasks.first(),
-            isFavorite = false,
-            onFavoriteClick = {},
-            onBackClick = {}
-        )
-    }
-}
 
 @Preview(
     showBackground = true

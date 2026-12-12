@@ -7,5 +7,9 @@ data class StudyTask(
     val deadline: String,
     val description: String,
     val priority: String,
-    val done: Boolean = false
-)
+    val done: Boolean = false,
+    val dueDateMillis: Long? = null
+) {
+    fun isOverdue(todayMillis: Long = DueDates.todayMillis()): Boolean =
+        !done && dueDateMillis != null && dueDateMillis < todayMillis
+}

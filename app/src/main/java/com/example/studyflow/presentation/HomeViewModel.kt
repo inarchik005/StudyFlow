@@ -84,14 +84,24 @@ class HomeViewModel(
         }
     }
 
-    fun onAddTask(title: String, subject: String, deadline: String) {
+    fun onAddTask(title: String, subject: String, dueDateMillis: Long?, description: String) {
         if (title.isBlank()) {
             showMessage(R.string.error_empty_title)
             return
         }
         runAction {
-            repository.addTask(title.trim(), subject, deadline.trim())
+            repository.addTask(title.trim(), subject, dueDateMillis, description.trim())
             analytics.logTaskCreated(subject)
+        }
+    }
+
+    fun onUpdateTask(id: String, title: String, subject: String, dueDateMillis: Long?, description: String) {
+        if (title.isBlank()) {
+            showMessage(R.string.error_empty_title)
+            return
+        }
+        runAction {
+            repository.updateTask(id, title.trim(), subject, dueDateMillis, description.trim())
         }
     }
 
@@ -155,7 +165,7 @@ class HomeViewModel(
             (c.selectedCategory == ALL_CATEGORY || task.subject == c.selectedCategory) &&
                 (query.isEmpty() || task.title.contains(query, ignoreCase = true) ||
                     task.subject.contains(query, ignoreCase = true))
-        }
+        }.sortedWith(compareBy<StudyTask>({ it.done }, { it.dueDateMillis ?: Long.MAX_VALUE }))
     }
 
     @StringRes

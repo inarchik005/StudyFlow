@@ -82,7 +82,7 @@ fun HomeScreen(
     onFavouriteClick: (String) -> Unit,
     onDoneChange: (StudyTask, Boolean) -> Unit,
     onDeleteTask: (String) -> Unit,
-    onAddTask: (String, String, String) -> Unit,
+    onAddTask: (String, String, Long?, String) -> Unit,
     onImportSampleTasks: () -> Unit,
     onMessageShown: () -> Unit,
     onRetry: () -> Unit,
@@ -186,72 +186,17 @@ fun HomeScreen(
     }
 
     if (showAddDialog) {
-        AddTaskDialog(
+        TaskEditorDialog(
+            titleRes = R.string.add_task_title,
+            confirmRes = R.string.button_add,
             categories = uiState.categories.filter { it != ALL_CATEGORY },
-            onConfirm = { title, subject, deadline ->
-                onAddTask(title, subject, deadline)
+            onConfirm = { title, subject, dueDate, description ->
+                onAddTask(title, subject, dueDate, description)
                 showAddDialog = false
             },
             onDismiss = { showAddDialog = false }
         )
     }
-}
-
-@Composable
-fun AddTaskDialog(
-    categories: List<String>,
-    onConfirm: (String, String, String) -> Unit,
-    onDismiss: () -> Unit
-) {
-    var title by rememberSaveable { mutableStateOf("") }
-    var subject by rememberSaveable { mutableStateOf(categories.first()) }
-    var deadline by rememberSaveable { mutableStateOf("") }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.add_task_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-                OutlinedTextField(
-                    value = title,
-                    onValueChange = { title = it },
-                    label = { Text(stringResource(R.string.field_title)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Text(
-                    text = stringResource(R.string.label_subject),
-                    style = MaterialTheme.typography.labelLarge
-                )
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-                    items(categories) { category ->
-                        FilterChip(
-                            selected = subject == category,
-                            onClick = { subject = category },
-                            label = { Text(category) }
-                        )
-                    }
-                }
-                OutlinedTextField(
-                    value = deadline,
-                    onValueChange = { deadline = it },
-                    label = { Text(stringResource(R.string.label_deadline)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = { onConfirm(title, subject, deadline) }) {
-                Text(stringResource(R.string.button_add))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.button_cancel))
-            }
-        }
-    )
 }
 
 @Composable
@@ -330,7 +275,7 @@ private fun HomePreview(uiState: HomeUiState) {
         HomeScreen(
             uiState = uiState,
             onSearchChange = {}, onCategorySelected = {}, onFavouriteClick = {},
-            onDoneChange = { _, _ -> }, onDeleteTask = {}, onAddTask = { _, _, _ -> },
+            onDoneChange = { _, _ -> }, onDeleteTask = {}, onAddTask = { _, _, _, _ -> },
             onImportSampleTasks = {}, onMessageShown = {},
             onRetry = {}, onTaskClick = {}, onProfileClick = {}, onTimerClick = {}
         )
