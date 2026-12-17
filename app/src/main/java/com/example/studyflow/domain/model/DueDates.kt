@@ -5,7 +5,7 @@ import java.util.TimeZone
 
 object DueDates {
 
-    private const val DAY_MILLIS = 24L * 60 * 60 * 1000
+    const val DAY_MILLIS = 24L * 60 * 60 * 1000
 
     fun todayMillis(): Long {
         val local = Calendar.getInstance()
@@ -16,4 +16,7 @@ object DueDates {
     }
 
     fun daysFromToday(days: Int): Long = todayMillis() + days * DAY_MILLIS
+
+    fun daysUntil(millis: Long, todayMillis: Long = todayMillis()): Long =
+        (millis - todayMillis) / DAY_MILLIS
 }

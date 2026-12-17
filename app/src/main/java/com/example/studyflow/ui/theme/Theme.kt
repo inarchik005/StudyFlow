@@ -5,59 +5,69 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
+
+val LocalDarkTheme = staticCompositionLocalOf { false }
 
 private val LightColorScheme = lightColorScheme(
-    primary = Violet,
+    primary = Accent,
     onPrimary = White,
-    primaryContainer = VioletContainer,
-    onPrimaryContainer = VioletDeep,
-    secondary = Coral,
-    onSecondary = CoralDeep,
-    secondaryContainer = CoralContainer,
-    onSecondaryContainer = CoralDeep,
-    tertiary = Coral,
-    onTertiary = CoralDeep,
-    background = Lilac,
+    primaryContainer = AccentSoft,
+    onPrimaryContainer = AccentDeep,
+    secondary = InkMuted,
+    onSecondary = White,
+    secondaryContainer = Sand,
+    onSecondaryContainer = Ink,
+    tertiary = Gold,
+    onTertiary = Ink,
+    background = Paper,
     onBackground = Ink,
-    surface = Lilac,
+    surface = Paper,
     onSurface = Ink,
-    surfaceVariant = LilacCard,
-    onSurfaceVariant = Muted,
-    surfaceContainerLowest = White,
-    surfaceContainerLow = Lilac,
-    surfaceContainer = LilacCard,
-    surfaceContainerHigh = LilacHigh,
-    surfaceContainerHighest = LilacHigh,
+    surfaceVariant = Sand,
+    onSurfaceVariant = InkMuted,
+    surfaceContainerLowest = CardWhite,
+    surfaceContainerLow = CardWhite,
+    surfaceContainer = CardWhite,
+    surfaceContainerHigh = PaperHigh,
+    surfaceContainerHighest = Sand,
     outline = Outline,
-    outlineVariant = OutlineSoft,
-    error = ErrorLight
+    outlineVariant = Line,
+    error = Terracotta,
+    onError = White,
+    errorContainer = TerracottaSoft,
+    onErrorContainer = TerracottaDeep
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = VioletLight,
-    onPrimary = VioletOnDark,
-    primaryContainer = VioletDarkContainer,
-    onPrimaryContainer = VioletContainer,
-    secondary = CoralLight,
-    onSecondary = CoralOnDark,
-    secondaryContainer = CoralDarkContainer,
-    onSecondaryContainer = CoralContainer,
-    tertiary = CoralLight,
-    onTertiary = CoralOnDark,
+    primary = AccentDark,
+    onPrimary = AccentDarkOn,
+    primaryContainer = AccentDarkContainer,
+    onPrimaryContainer = AccentDarkOnContainer,
+    secondary = NightSecondary,
+    onSecondary = Night,
+    secondaryContainer = NightSecondaryContainer,
+    onSecondaryContainer = NightText,
+    tertiary = GoldDark,
+    onTertiary = Night,
     background = Night,
     onBackground = NightText,
     surface = Night,
     onSurface = NightText,
-    surfaceVariant = NightCard,
+    surfaceVariant = NightHighest,
     onSurfaceVariant = NightMuted,
-    surfaceContainerLowest = Night,
-    surfaceContainerLow = Night,
+    surfaceContainerLowest = NightCard,
+    surfaceContainerLow = NightCard,
     surfaceContainer = NightCard,
     surfaceContainerHigh = NightHigh,
-    surfaceContainerHighest = NightHigh,
+    surfaceContainerHighest = NightHighest,
     outline = NightOutline,
-    outlineVariant = NightOutlineSoft,
-    error = ErrorDark
+    outlineVariant = NightLine,
+    error = NightError,
+    onError = Night,
+    errorContainer = NightErrorContainer,
+    onErrorContainer = NightOnErrorContainer
 )
 
 @Composable
@@ -65,10 +75,12 @@ fun StudyFlowTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
-        typography = Typography,
-        shapes = Shapes,
-        content = content
-    )
+    CompositionLocalProvider(LocalDarkTheme provides darkTheme) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
+            typography = Typography,
+            shapes = Shapes,
+            content = content
+        )
+    }
 }

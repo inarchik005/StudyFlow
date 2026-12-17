@@ -4,6 +4,7 @@ import android.app.Application
 import com.example.studyflow.di.appModule
 import com.example.studyflow.di.firebaseModule
 import com.example.studyflow.di.networkModule
+import com.example.studyflow.di.storageModule
 import com.example.studyflow.notification.TimerNotifier
 import org.koin.android.ext.android.get
 import org.koin.android.ext.koin.androidContext
@@ -17,7 +18,7 @@ class StudyFlowApplication : Application() {
         startKoin {
             androidLogger()
             androidContext(this@StudyFlowApplication)
-            modules(networkModule, firebaseModule, appModule)
+            modules(networkModule, firebaseModule, storageModule, appModule)
         }
         get<TimerNotifier>().createChannel()
     }

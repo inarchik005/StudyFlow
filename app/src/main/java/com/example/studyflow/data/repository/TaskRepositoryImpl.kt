@@ -1,9 +1,6 @@
 package com.example.studyflow.data.repository
 
-import com.example.studyflow.data.remote.TaskApi
 import com.example.studyflow.data.remote.TaskDocument
-import com.example.studyflow.data.remote.TaskDto
-import com.example.studyflow.domain.model.DueDates
 import com.example.studyflow.domain.model.StudyTask
 import com.example.studyflow.domain.repository.TaskRepository
 import com.google.firebase.Timestamp
@@ -18,7 +15,6 @@ import kotlinx.coroutines.tasks.await
 import java.util.Date
 
 class TaskRepositoryImpl(
-    private val api: TaskApi,
     private val db: FirebaseFirestore,
     private val auth: FirebaseAuth
 ) : TaskRepository {
@@ -34,12 +30,19 @@ class TaskRepositoryImpl(
                 snapshot.toObjects(TaskDocument::class.java).map { it.toStudyTask() }
             }
 
-    override suspend fun addTask(title: String, subject: String, dueDateMillis: Long?, description: String) {
+    override suspend fun addTask(
+        title: String,
+        subject: String,
+        dueDateMillis: Long?,
+        description: String,
+        priority: String
+    ) {
         val document = TaskDocument(
             title = title,
             subject = subject,
             dueDate = dueDateMillis?.toTimestamp(),
-            description = description
+            description = description,
+            priority = priority
         )
         tasks().add(document).await()
     }
@@ -64,19 +67,12 @@ class TaskRepositoryImpl(
         tasks().document(id).update("done", done).await()
     }
 
-    override suspend fun deleteTask(id: String) {
-        tasks().document(id).delete().await()
+    override suspend fun setFavorite(id: String, favorite: Boolean) {
+        tasks().document(id).update("favorite", favorite).await()
     }
 
-    override suspend fun importSampleTasks(): Int {
-        val samples = api.getTasks()
-        val batch = db.batch()
-        samples.forEachIndexed { index, dto ->
-            val dueDate = DueDates.daysFromToday(index + 1)
-            batch.set(tasks().document(), dto.toDocument(dueDate))
-        }
-        batch.commit().await()
-        return samples.size
+    override suspend fun deleteTask(id: String) {
+        tasks().document(id).delete().await()
     }
 
     private fun TaskDocument.toStudyTask() = StudyTask(
@@ -87,15 +83,8 @@ class TaskRepositoryImpl(
         description = description,
         priority = priority,
         done = done,
+        favorite = favorite,
         dueDateMillis = dueDate?.toDate()?.time
-    )
-
-    private fun TaskDto.toDocument(dueDateMillis: Long) = TaskDocument(
-        title = title ?: "Untitled task",
-        subject = subject ?: "Other",
-        dueDate = dueDateMillis.toTimestamp(),
-        description = description ?: "",
-        priority = priority ?: "Medium"
     )
 
     private fun Long.toTimestamp() = Timestamp(Date(this))

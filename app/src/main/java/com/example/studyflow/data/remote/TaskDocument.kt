@@ -13,5 +13,6 @@ data class TaskDocument(
     val description: String = "",
     val priority: String = "Medium",
     val done: Boolean = false,
+    val favorite: Boolean = false,
     @ServerTimestamp val createdAt: Timestamp? = null
 )

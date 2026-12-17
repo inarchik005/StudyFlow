@@ -1,9 +1,10 @@
 package com.example.studyflow.presentation.timer
 
-import com.example.studyflow.R
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.studyflow.R
+import com.example.studyflow.domain.analytics.AnalyticsTracker
 import com.example.studyflow.notification.TimerNotifier
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -14,21 +15,30 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class TimerViewModel(
-    private val notifier: TimerNotifier
+    private val notifier: TimerNotifier,
+    private val analytics: AnalyticsTracker
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(
-        TimerUiState(notificationsAllowed = notifier.hasPermission())
-    )
+    private val _uiState = MutableStateFlow(TimerUiState(notificationsAllowed = notifier.hasPermission()))
     val uiState: StateFlow<TimerUiState> = _uiState.asStateFlow()
 
     private var timerJob: Job? = null
 
+    fun onScreenShown() {
+        analytics.logScreenView("focus")
+    }
+
+    fun onTaskSelected(title: String) {
+        _uiState.update { it.copy(taskTitle = title) }
+    }
+
+    fun onClearTask() {
+        _uiState.update { it.copy(taskTitle = null) }
+    }
+
     fun onDurationSelected(seconds: Int) {
         if (_uiState.value.isRunning) return
-        _uiState.update {
-            it.copy(selectedSeconds = seconds, remainingSeconds = seconds, isFinished = false)
-        }
+        _uiState.update { it.copy(selectedSeconds = seconds, remainingSeconds = seconds, isFinished = false) }
     }
 
     fun onStart() {
@@ -54,9 +64,7 @@ class TimerViewModel(
 
     fun onReset() {
         timerJob?.cancel()
-        _uiState.update {
-            it.copy(remainingSeconds = it.selectedSeconds, isRunning = false, isFinished = false)
-        }
+        _uiState.update { it.copy(remainingSeconds = it.selectedSeconds, isRunning = false, isFinished = false) }
     }
 
     fun onPermissionResult(granted: Boolean) {
@@ -76,9 +84,7 @@ class TimerViewModel(
         val sent = notifier.showTimeUp()
         if (!sent) {
             Log.w("TimerViewModel", "Notification was not shown: permission missing")
-            _uiState.update {
-                it.copy(notificationsAllowed = false, errorMessageRes = R.string.timer_permission_denied)
-            }
+            _uiState.update { it.copy(notificationsAllowed = false, errorMessageRes = R.string.timer_permission_denied) }
         }
     }
 }
